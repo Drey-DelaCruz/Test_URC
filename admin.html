@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061e17">
+  <title>URC Studio — Website Admin</title>
+  <script src="auth-guard.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="auth-widget.css">
+  <link rel="stylesheet" href="physical-routing.css">
+  <link rel="stylesheet" href="publication-admin.css">
+  <link rel="stylesheet" href="publication-workflow.css">
+  <script src="site-config.js" defer></script>
+  <script src="portal-data.js" defer></script>
+  <script src="conference-form-data.js" defer></script>
+  <script src="publication-form-data.js" defer></script>
+  <script src="admin.js" defer></script>
+  <script src="physical-routing.js" defer></script>
+  <script src="publication-admin.js" defer></script>
+  <script src="assets/vendor/pdf-lib.min.js" defer></script>
+  <script src="publication-print-packet.js" defer></script>
+  <script src="publication-workflow.js" defer></script>
+</head>
+<body>
+  <header class="admin-topbar">
+    <a class="admin-brand" href="admin.html"><span>URC</span><div><strong>URC Studio</strong><small>Visual website editor</small></div></a>
+    <nav class="admin-tabs" aria-label="Admin sections">
+      <button class="active" type="button" data-admin-view="overview">Overview</button>
+      <button type="button" data-admin-view="approvals">Approvals <span id="approval-count">0</span></button>
+      <button type="button" data-admin-view="forms">Form responses <span id="form-response-count">0</span></button>
+      <button type="button" data-admin-view="editor">Site editor</button>
+      <button type="button" data-admin-view="content">Content manager</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-button" id="undo-button" type="button" title="Reload preview">↻</button>
+      <button class="secondary-button" id="export-button" type="button">Export content</button>
+      <a class="secondary-button preview-link" href="index.html" target="_blank">View site ↗</a>
+      <button class="publish-button" id="publish-button" type="button"><span>Publish changes</span><b>→</b></button>
+    </div>
+  </header>
+
+  <section class="admin-view active overview-view" data-admin-panel="overview">
+    <div class="dashboard-head"><div><span>ADMIN OVERVIEW</span><h1>Good day, Research Center.</h1><p>Track research submissions and decisions across the portal.</p></div><div class="dashboard-date" id="dashboard-date"></div></div>
+    <div class="metric-grid">
+      <article><span class="metric-icon green">↗</span><div><small>Total submissions</small><strong id="metric-total">0</strong><em>All categories</em></div></article>
+      <article><span class="metric-icon amber">◷</span><div><small>Awaiting decision</small><strong id="metric-pending">0</strong><em>Needs attention</em></div></article>
+      <article><span class="metric-icon blue">✓</span><div><small>Approved</small><strong id="metric-approved">0</strong><em>Accepted records</em></div></article>
+      <article><span class="metric-icon red">＋</span><div><small>Submitted today</small><strong id="metric-today">0</strong><em>New activity</em></div></article>
+    </div>
+    <div class="dashboard-grid">
+      <article class="chart-card submissions-chart"><div class="card-heading"><div><h2>Submissions by category</h2><p>Current application distribution</p></div><span class="demo-pill">Live mockup</span></div><div class="bar-chart" id="bar-chart"></div></article>
+      <article class="chart-card status-chart"><div class="card-heading"><div><h2>Decision status</h2><p>Approval queue distribution</p></div></div><div class="donut-wrap"><div class="donut" id="status-donut"><div><strong id="donut-total">0</strong><small>Total</small></div></div><div class="chart-legend" id="status-legend"></div></div></article>
+      <article class="chart-card recent-card"><div class="card-heading"><div><h2>Recent submissions</h2><p>Latest activity across research programs</p></div><button type="button" data-open-approvals>View approval queue →</button></div><div class="recent-list" id="recent-list"></div></article>
+    </div>
+    <section class="choice-overview-section">
+      <div class="choice-overview-heading"><div><span>INTERNAL FORM INSIGHTS</span><h2 id="statistics-source-title">Conference Subsidy statistics</h2><p>Choose an application form and explore its multiple-choice responses.</p></div><div class="choice-overview-actions"><label>Application form<select id="insights-form-select" aria-label="Application form for insight charts"><option value="conference">Conference Subsidy</option><option value="publication">Publication Award</option></select></label><button class="statistics-toggle" id="statistics-toggle" type="button" aria-expanded="false" aria-controls="choice-statistics-panel"><span>Show statistics</span><b>＋</b></button></div></div>
+      <div class="choice-statistics-panel" id="choice-statistics-panel" hidden>
+        <div class="statistics-summary"><span><strong id="statistics-question-count">0</strong> choice questions</span><span><strong id="statistics-response-count">0</strong> responses analyzed</span><button type="button" data-open-form-responses>Open detailed responses →</button></div>
+        <div class="choice-overview-grid" id="overview-choice-charts"></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="admin-view forms-view" data-admin-panel="forms" hidden>
+    <div class="forms-shell">
+      <header class="forms-heading">
+        <div><span>FORM ANALYTICS</span><h1>Application for Conference Subsidy 2026</h1><p>Review each applicant's complete response and download every submitted document.</p></div>
+        <label>Questionnaire item <small>File uploads are excluded</small><select id="question-analytics-select" aria-label="Questionnaire item to chart"></select></label>
+      </header>
+      <article class="response-analytics-card">
+        <div class="card-heading"><div><h2 id="question-chart-title">Answer distribution</h2><p id="question-chart-note">Response totals for the selected question</p></div><span class="live-pill">Live responses</span></div>
+        <div class="answer-chart" id="question-chart"></div>
+      </article>
+      <div class="form-response-table-wrap">
+        <table class="form-response-table">
+          <thead><tr><th>Applicant</th><th>Conference</th><th>Submitted</th><th>Files</th><th>Status</th><th>Response</th></tr></thead>
+          <tbody id="form-response-body"></tbody>
+        </table>
+      </div>
+      <div class="approval-empty" id="form-response-empty" hidden><span>□</span><h2>No responses yet</h2><p>Completed conference subsidy forms will appear here.</p></div>
+    </div>
+  </section>
+
+  <section class="admin-view approvals-view" data-admin-panel="approvals" hidden>
+    <div class="approvals-shell">
+      <header class="approval-heading"><div><span>DECISION WORKSPACE</span><h1>Submission approvals</h1><p>Review incoming research submissions and record an approval decision.</p></div><label>Show<select id="approval-filter"><option value="Pending">Awaiting decision</option><option value="All">All submissions</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></label></header>
+      <div class="approval-table-wrap"><table class="approval-table"><thead><tr><th>Submission</th><th>Applicant</th><th>Category</th><th>Submitted</th><th>Status</th><th>Decision</th></tr></thead><tbody id="approval-table-body"></tbody></table></div>
+      <div class="approval-empty" id="approval-empty" hidden><span>✓</span><h2>Queue complete</h2><p>No submissions match this filter.</p></div>
+    </div>
+  </section>
+
+  <section class="admin-view" data-admin-panel="editor" hidden>
+  <div class="editor-shell">
+    <aside class="left-panel">
+      <div class="panel-heading"><span>Website</span><small id="editable-count">Loading…</small></div>
+      <nav class="page-nav" aria-label="Website sections">
+        <button class="active" type="button" data-scroll="#home"><i>⌂</i><span>Home hero</span><b>›</b></button>
+        <button type="button" data-scroll="#support"><i>✦</i><span>Research support</span><b>›</b></button>
+        <button type="button" data-scroll="#about"><i>◫</i><span>About URC</span><b>›</b></button>
+        <button type="button" data-scroll="#process"><i>↗</i><span>Research journey</span><b>›</b></button>
+        <button type="button" data-scroll="#resources"><i>≡</i><span>Resources</span><b>›</b></button>
+        <button type="button" data-scroll="#updates"><i>◎</i><span>News &amp; updates</span><b>›</b></button>
+        <button type="button" data-scroll="#contact"><i>✉</i><span>Contact</span><b>›</b></button>
+      </nav>
+
+      <div class="panel-heading assets-heading"><span>Image slots</span><small>Drop to replace</small></div>
+      <div class="image-slots">
+        <label class="image-drop" data-image-key="hero">
+          <input type="file" accept="image/*">
+          <span class="drop-icon">▧</span>
+          <span><strong>Hero background</strong><small>Wide image · 16:9 recommended</small></span>
+          <b>+</b>
+        </label>
+        <label class="image-drop" data-image-key="story">
+          <input type="file" accept="image/*">
+          <span class="drop-icon">▨</span>
+          <span><strong>About image</strong><small>Portrait or landscape</small></span>
+          <b>+</b>
+        </label>
+      </div>
+
+      <div class="editor-tip"><span>✦</span><p><strong>Quick editing</strong>Click any highlighted text in the preview and type directly.</p></div>
+    </aside>
+
+    <main class="canvas-area">
+      <div class="canvas-toolbar">
+        <div class="device-switcher" role="group" aria-label="Preview size">
+          <button class="active" type="button" data-device="desktop" aria-label="Desktop preview">▰</button>
+          <button type="button" data-device="tablet" aria-label="Tablet preview">▯</button>
+          <button type="button" data-device="mobile" aria-label="Mobile preview">▯</button>
+        </div>
+        <span class="page-address"><i></i> feu-urc.local / home</span>
+        <span class="zoom-label">Live preview</span>
+      </div>
+      <div class="preview-stage">
+        <div class="preview-frame desktop" id="preview-frame-wrap">
+          <iframe id="site-preview" src="index.html?adminPreview=1" title="Editable website preview"></iframe>
+        </div>
+      </div>
+    </main>
+
+    <aside class="right-panel">
+      <div class="inspector-title"><div><strong>Inspector</strong><small>Edit the selected element</small></div><span>✎</span></div>
+      <div class="empty-inspector" id="empty-inspector"><span>↖</span><h2>Select some text</h2><p>Click a highlighted heading or paragraph in the preview to edit it here.</p></div>
+      <div class="text-inspector" id="text-inspector" hidden>
+        <label>Selected element <span id="element-type">Text</span></label>
+        <textarea id="content-field" rows="9" spellcheck="true"></textarea>
+        <p class="field-hint">Changes appear instantly and are saved as a local draft.</p>
+      </div>
+      <div class="inspector-footer">
+        <button class="danger-link" id="reset-button" type="button">Reset all website changes</button>
+        <p>This static prototype stores edits in this browser. Export the content file before moving to another computer.</p>
+      </div>
+    </aside>
+  </div>
+  </section>
+
+  <section class="admin-view content-manager-view" data-admin-panel="content" hidden>
+    <div class="content-manager-shell">
+      <header class="manager-heading"><div><span>PORTAL CONTENT</span><h1>Manage opportunities and resources.</h1><p>Update portal records here, then refresh the corresponding public page.</p></div><button class="publish-button" id="new-content-button" type="button">＋ New record</button></header>
+      <div class="manager-layout">
+        <aside class="manager-list-panel">
+          <label>Content collection<select id="content-type"><option value="opportunities">Opportunities &amp; deadlines</option><option value="announcements">News &amp; announcements</option><option value="publications">Repository records</option><option value="people">Staff directory</option></select></label>
+          <div class="manager-records" id="manager-records"></div>
+        </aside>
+        <form class="manager-form" id="manager-form">
+          <input type="hidden" id="record-id">
+          <div class="manager-form-head"><div><small>SELECTED RECORD</small><h2 id="manager-form-title">Choose a record</h2></div><span class="state-pill">Saved locally</span></div>
+          <label id="title-label">Title<input id="record-title" required></label>
+          <div class="manager-two"><label><span id="meta-one-label">Type</span><input id="record-meta-one"></label><label><span id="meta-two-label">Audience</span><input id="record-meta-two"></label></div>
+          <label id="date-label">Deadline or year<input id="record-date"></label>
+          <label id="url-label">Link or email<input id="record-url"></label>
+          <label id="body-label">Description<textarea id="record-body" rows="7"></textarea></label>
+          <div class="manager-actions"><button class="danger-link" id="delete-content-button" type="button">Delete record</button><button class="publish-button" type="submit">Save record <b>→</b></button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="admin-toast" role="status" aria-live="polite"></div>
+  <dialog id="publish-dialog">
+    <div class="dialog-icon">✓</div>
+    <h2>Website published locally</h2>
+    <p>Your latest draft is now visible on the public website in this browser.</p>
+    <div><a href="index.html" target="_blank">Open website ↗</a><button type="button">Continue editing</button></div>
+  </dialog>
+  <dialog class="response-dialog" id="response-dialog">
+    <header class="response-dialog-head">
+      <div><span>COMPLETE FORM RESPONSE</span><h2 id="response-title">Applicant response</h2><p id="response-meta"></p></div>
+      <button type="button" data-close-response aria-label="Close response">×</button>
+    </header>
+    <div class="response-dialog-body">
+      <section><h3>Questions and answers</h3><div class="response-answer-list" id="response-answer-list"></div></section>
+      <aside><h3>Uploaded files</h3><p class="response-file-hint">Download a document to inspect the applicant's original upload.</p><div class="response-file-list" id="response-file-list"></div></aside>
+    </div>
+    <footer><button type="button" data-close-response>Close response</button></footer>
+  </dialog>
+</body>
+</html>

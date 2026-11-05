@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviewer Dashboard | FEU URC</title>
+  <script src="auth-guard.js"></script>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="auth-widget.css">
+  <link rel="stylesheet" href="publication-workflow.css">
+  <script src="site-config.js" defer></script>
+  <script src="publication-form-data.js" defer></script>
+  <script src="assets/vendor/pdf-lib.min.js" defer></script>
+  <script src="publication-print-packet.js" defer></script>
+  <script src="publication-workflow.js" defer></script>
+</head>
+<body data-reviewer-dashboard="true">
+  <header class="admin-topbar reviewer-topbar">
+    <a class="admin-brand" href="reviewer-dashboard.html"><span>URC</span><div><strong>Reviewer dashboard</strong><small>Publication Award · Pilot</small></div></a>
+    <nav class="admin-tabs" aria-label="Reviewer navigation" hidden></nav>
+    <div class="top-actions"><a class="secondary-button" href="admin.html?view=publication-workflow">Back to Award workflow</a></div>
+  </header>
+  <main id="reviewer-pilot-disabled" class="workflow-empty"><h1>Reviewer dashboard unavailable</h1><p>The Publication Award workflow pilot is currently disabled.</p><p><a href="admin.html">Return to admin</a></p></main>
+  <div class="admin-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

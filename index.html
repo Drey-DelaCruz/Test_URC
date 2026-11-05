@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern, accessible portal for FEU University Research Center grants, incentives, resources, and research support.">
+  <meta name="theme-color" content="#063c2b">
+  <title>FEU University Research Center</title>
+  <script src="site-config.js"></script>
+  <script src="public-mode.js"></script>
+  <script src="auth-guard.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="auth-widget.css">
+  <script src="portal-data.js" defer></script>
+  <script src="portal.js" defer></script>
+  <script src="cms.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="topbar public-full-site-only">
+    <div class="container topbar-inner">
+      <p>Far Eastern University · University Research Center</p>
+      <div class="topbar-links">
+        <a href="mailto:urc@feu.edu.ph">urc@feu.edu.ph</a>
+        <span aria-hidden="true">•</span>
+        <a href="#contact">Visit SB318</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="FEU University Research Center home">
+        <span class="brand-mark" aria-hidden="true"><span>URC</span></span>
+        <span class="brand-copy"><strong>University Research Center</strong><small>Research with purpose</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Open navigation</span>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a class="active public-full-site-only" href="#home">Home</a>
+        <a class="public-full-site-only" href="opportunities.html">Opportunities</a>
+        <a class="public-full-site-only" href="repository.html">Repository</a>
+        <a class="public-full-site-only" href="people.html">People</a>
+        <a class="public-full-site-only" href="news.html">News</a>
+        <a class="nav-cta" href="dashboard.html">My dashboard <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero public-full-site-only" id="home" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <div class="eyebrow light"><span></span> Ideas backed by meaningful support</div>
+          <h1 id="hero-title">Research that moves <em>communities</em> forward.</h1>
+          <p>From an early idea to published impact, FEU researchers can find funding, guidance, and the right next step in one welcoming place.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#support">Find research support <span aria-hidden="true">→</span></a>
+            <a class="text-link light-link" href="#process"><span class="play" aria-hidden="true">▶</span> See how it works</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal delay-1" aria-label="Quick application finder">
+          <span class="panel-label">Quick finder</span>
+          <h2>What do you need today?</h2>
+          <div class="quick-links">
+            <a href="#grant-research"><span class="quick-icon">✦</span><span><strong>Fund a research project</strong><small>Research Assistance Grant</small></span><b>→</b></a>
+            <a href="#grant-publication"><span class="quick-icon">◫</span><span><strong>Publish my work</strong><small>Publication Award</small></span><b>→</b></a>
+            <a href="#grant-conference"><span class="quick-icon">◎</span><span><strong>Present at a conference</strong><small>Conference Subsidy</small></span><b>→</b></a>
+          </div>
+          <a class="panel-footer" href="#support">View all opportunities <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+      <a class="scroll-cue" href="#impact" aria-label="Scroll to learn more"><span></span>Scroll to explore</a>
+    </section>
+
+    <section class="impact-strip public-full-site-only" id="impact" aria-label="Research impact highlights">
+      <div class="container impact-grid">
+        <div class="impact-intro"><span>FEU research, in motion</span><strong>Turning curiosity into real-world contribution.</strong></div>
+        <div class="stat"><strong data-count="4">0</strong><span>Support pathways</span></div>
+        <div class="stat"><strong data-count="1">0</strong><span>Central portal</span></div>
+        <div class="stat"><strong data-count="100">0</strong><i>%</i><span>Researcher-focused</span></div>
+      </div>
+    </section>
+
+    <section class="section support-section" id="support" aria-labelledby="support-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow"><span></span> Research support</div>
+            <h2 id="support-title">Choose the support that fits your next step.</h2>
+          </div>
+          <p>Each path gives you a clear overview and direct access to the appropriate application. No digging through scattered files.</p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter research support">
+          <button class="filter active" type="button" data-filter="all">All support</button>
+          <button class="filter" type="button" data-filter="faculty">For faculty</button>
+          <button class="filter" type="button" data-filter="student">For students</button>
+          <button class="filter" type="button" data-filter="presentation">For presentations</button>
+        </div>
+
+        <div class="support-grid">
+          <article class="support-card featured reveal" id="grant-research" data-categories="faculty">
+            <div class="card-top"><span class="card-icon">✦</span><span class="badge">Popular</span></div>
+            <p class="card-kicker">Build the work</p>
+            <h3>Research Assistance Grant</h3>
+            <p>Support for promising research projects that address meaningful academic and societal questions.</p>
+            <ul><li>Project funding support</li><li>Guided application pathway</li></ul>
+            <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3F6kgO7V4EaddTfEe-m3zEV-nJ604c1LvyQE6nj6rdlUMjVYMUdRVjBBTUFUUjhOWUE0N0ZGSzBLWC4u" target="_blank" rel="noopener">Start application <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="support-card reveal delay-1" id="grant-publication" data-categories="faculty student">
+            <div class="card-top"><span class="card-icon">◫</span><span class="number">02</span></div>
+            <p class="card-kicker">Share the knowledge</p>
+            <h3>Publication Award</h3>
+            <p>Recognition and incentive for researchers whose work contributes to reputable scholarly publications.</p>
+            <ul><li>Publication incentive</li><li>Faculty and student pathways</li></ul>
+            <a href="publication-award.html">Start application <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="support-card reveal delay-2" id="grant-thesis" data-categories="student">
+            <div class="card-top"><span class="card-icon">⌁</span><span class="number">03</span></div>
+            <p class="card-kicker">Finish with confidence</p>
+            <h3>Thesis &amp; Dissertation Grant</h3>
+            <p>Assistance for graduate researchers completing rigorous thesis or dissertation work.</p>
+            <ul><li>Graduate research support</li><li>Milestone-based guidance</li></ul>
+            <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=3F6kgO7V4EaddTfEe-m3zEV-nJ604c1LvyQE6nj6rdlUMzZFU0NCMEFaWVE2RkJKRFAwUVlHT0lYTy4u" target="_blank" rel="noopener">Start application <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="support-card reveal delay-3" id="grant-conference" data-categories="faculty student presentation">
+            <div class="card-top"><span class="card-icon">◎</span><span class="number">04</span></div>
+            <p class="card-kicker">Bring it to the world</p>
+            <h3>Conference Subsidy</h3>
+            <p>Support for presenting FEU research and connecting with wider scholarly communities.</p>
+            <ul><li>Presentation support</li><li>Local and international events</li></ul>
+            <a href="conference-subsidy.html">Start application <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section public-full-site-only" id="about" aria-labelledby="about-title">
+      <div class="container story-grid">
+        <div class="story-visual reveal">
+          <div class="story-image" role="img" aria-label="Researchers collaborating in a modern university lab"></div>
+          <div class="story-note"><strong>Research with relevance.</strong><span>Knowledge created for people, place, and progress.</span></div>
+        </div>
+        <div class="story-copy reveal delay-1">
+          <div class="eyebrow"><span></span> About the center</div>
+          <h2 id="about-title">A home for ideas with the courage to matter.</h2>
+          <p class="lead">The University Research Center helps strengthen a culture of thoughtful, collaborative, and responsible inquiry across the FEU community.</p>
+          <p>We connect researchers with grants, publication support, institutional resources, and opportunities to transform insights into contributions that extend beyond the campus.</p>
+          <div class="values">
+            <div><span>01</span><p><strong>Relevant</strong>Responding to real needs and questions.</p></div>
+            <div><span>02</span><p><strong>Collaborative</strong>Better knowledge, built together.</p></div>
+            <div><span>03</span><p><strong>Responsible</strong>Research grounded in integrity.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section public-full-site-only" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <div class="eyebrow"><span></span> A clearer journey</div>
+          <h2 id="process-title">From question to contribution.</h2>
+          <p>Four simple stages help you see where you are—and what to do next.</p>
+        </div>
+        <ol class="process-list">
+          <li class="reveal"><span>01</span><div class="process-icon">?</div><h3>Explore</h3><p>Find the program that matches your research goal.</p></li>
+          <li class="reveal delay-1"><span>02</span><div class="process-icon">✓</div><h3>Prepare</h3><p>Review requirements and gather your documents.</p></li>
+          <li class="reveal delay-2"><span>03</span><div class="process-icon">↗</div><h3>Submit</h3><p>Send your application through the official form.</p></li>
+          <li class="reveal delay-3"><span>04</span><div class="process-icon">✦</div><h3>Create impact</h3><p>Carry your research forward with URC support.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section resources-section public-full-site-only" id="resources" aria-labelledby="resources-title">
+      <div class="container resources-grid">
+        <div class="resource-copy reveal">
+          <div class="eyebrow light"><span></span> Researcher resources</div>
+          <h2 id="resources-title">Everything important, one click away.</h2>
+          <p>Start with the URC primer, then use the reporting links to keep your active project on track.</p>
+          <a class="button button-outline" href="https://drive.google.com/file/d/1dUcCDhODYrB9az2wk314hBQjnsWRc2Vd/preview" target="_blank" rel="noopener">Open the URC primer <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="resource-list reveal delay-1">
+          <a href="#contact"><span class="resource-number">01</span><span><strong>Submission checklist</strong><small>Know what to prepare before applying</small></span><b>→</b></a>
+          <a href="#contact"><span class="resource-number">02</span><span><strong>Progress report</strong><small>Update URC on an active project</small></span><b>→</b></a>
+          <a href="#contact"><span class="resource-number">03</span><span><strong>Terminal report</strong><small>Close out a completed research grant</small></span><b>→</b></a>
+          <a href="#contact"><span class="resource-number">04</span><span><strong>Ask the URC team</strong><small>Get help choosing the correct pathway</small></span><b>→</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section updates-section public-full-site-only" id="updates" aria-labelledby="updates-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow"><span></span> Around the center</div><h2 id="updates-title">Research stories &amp; updates.</h2></div>
+          <a class="text-link" href="news.html">Explore all URC news <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="news-grid">
+          <article class="news-card lead-news reveal"><div class="news-art art-one"><span>FIELD NOTES</span></div><div class="news-body"><div class="meta">Training · Research culture</div><h3>Building stronger research practice through collaborative learning</h3><p>Faculty researchers connect methods, disciplines, and practical experience in a shared learning space.</p><a href="https://www.facebook.com/FEUResearch" target="_blank" rel="noopener">Read the story <span>→</span></a></div></article>
+          <article class="news-card reveal delay-1"><div class="news-art art-two"><span>CONNECTIONS</span></div><div class="news-body"><div class="meta">Community · Partnership</div><h3>Research partnerships that extend beyond campus</h3><a href="https://www.facebook.com/FEUResearch" target="_blank" rel="noopener">Read the story <span>→</span></a></div></article>
+          <article class="news-card reveal delay-2"><div class="news-art art-three"><span>IDEAS IN MOTION</span></div><div class="news-body"><div class="meta">Events · Brown Bag Series</div><h3>Open conversations for emerging ideas</h3><a href="https://www.facebook.com/FEUResearch" target="_blank" rel="noopener">See upcoming sessions <span>→</span></a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section public-full-site-only" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal"><div class="eyebrow"><span></span> Good to know</div><h2 id="faq-title">Frequently asked questions.</h2><p>Still unsure? The URC team can help you find the correct application and clarify requirements.</p><a class="text-link" href="mailto:urc@feu.edu.ph">Email the URC team <span>→</span></a></div>
+        <div class="accordion reveal delay-1">
+          <details open><summary>Which support program should I choose?<span></span></summary><p>Choose Research Assistance for project funding, Publication Award for published work, Thesis &amp; Dissertation Grant for graduate research, and Conference Subsidy for presenting research.</p></details>
+          <details><summary>Where can I find the complete requirements?<span></span></summary><p>The URC primer contains the policies and general guidelines. Specific application forms may request additional documents based on the program.</p></details>
+          <details><summary>Can I ask for help before applying?<span></span></summary><p>Yes. Visit the University Research Center at SB318 or email urc@feu.edu.ph for guidance before submitting.</p></details>
+          <details><summary>Where do I submit project reports?<span></span></summary><p>Use the reporting resources for progress and terminal reports, or contact URC if you need the correct reporting link for your grant.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-banner public-full-site-only" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner reveal">
+        <div><span class="contact-label">Need a human answer?</span><h2 id="contact-title">Let’s move your research forward.</h2><p>Talk to the University Research Center team about your idea, application, or next milestone.</p></div>
+        <div class="contact-actions"><a class="button button-gold" href="mailto:urc@feu.edu.ph">Email urc@feu.edu.ph <span>→</span></a><span>or visit <strong>SB318</strong></span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer public-full-site-only">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="brand inverse" href="#top"><span class="brand-mark"><span>URC</span></span><span class="brand-copy"><strong>University Research Center</strong><small>Far Eastern University</small></span></a><p>Supporting relevant, responsible, and collaborative research across the FEU community.</p></div>
+      <div><h3>Explore</h3><a href="#support">Research support</a><a href="#process">How it works</a><a href="#resources">Resources</a><a href="news.html">News</a></div>
+      <div><h3>Get in touch</h3><a href="mailto:urc@feu.edu.ph">urc@feu.edu.ph</a><span>SB318, FEU Manila</span><a href="https://www.facebook.com/FEUResearch" target="_blank" rel="noopener">Facebook ↗</a></div>
+      <div class="footer-cta"><h3>Ready to begin?</h3><p>Find the support designed for your research journey.</p><a href="#support">View opportunities <span>→</span></a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> FEU University Research Center</span><span>Designed for clarity, access, and impact.</span><a href="#top">Back to top ↑</a></div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

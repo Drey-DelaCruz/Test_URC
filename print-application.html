@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conference Subsidy Application Packet | FEU URC</title>
+  <script src="auth-guard.js"></script>
+  <link rel="stylesheet" href="print-application.css">
+  <link rel="stylesheet" href="auth-widget.css">
+  <script src="site-config.js" defer></script>
+  <script src="conference-form-data.js" defer></script>
+  <script src="print-application.js" defer></script>
+</head>
+<body>
+  <div class="print-toolbar">
+    <a href="conference-subsidy.html">← Back to application</a>
+    <div><span>Review the packet before printing.</span><button id="print-packet" type="button">Print / Save as PDF</button></div>
+  </div>
+  <main class="packet" id="application-packet">
+    <section class="packet-loading" id="packet-loading">Preparing application packet…</section>
+    <section class="packet-error" id="packet-error" hidden><h1>Application not found</h1><p>This application may belong to another browser or may have been removed.</p><a href="conference-subsidy.html">Return to the form</a></section>
+    <div id="packet-content" hidden>
+      <header class="packet-header">
+        <div class="urc-mark">URC</div>
+        <div><p>FAR EASTERN UNIVERSITY</p><h1>Application for Conference Subsidy 2026</h1><span>University Research Center · Physical Routing Packet</span></div>
+        <aside><small>APPLICATION REFERENCE</small><strong id="packet-reference"></strong></aside>
+      </header>
+      <section class="packet-summary" id="packet-summary"></section>
+      <section class="print-section">
+        <div class="print-section-heading"><span>01</span><div><h2>Completed application</h2><p>Answers submitted through the online form.</p></div></div>
+        <div id="packet-answers"></div>
+      </section>
+      <section class="print-section page-break-before">
+        <div class="print-section-heading"><span>02</span><div><h2>Attachment checklist</h2><p>Confirm that every required physical attachment is included before department submission.</p></div></div>
+        <div class="attachment-summary" id="packet-upload-summary"></div>
+        <div class="physical-checklist">
+          <label><i></i><span>Printed and signed application form</span></label>
+          <label><i></i><span>Conference acceptance letter</span></label>
+          <label><i></i><span>OCE form with matching registration-fee details</span></label>
+          <label><i></i><span>Research abstract</span></label>
+          <label><i></i><span>Written explanation of alignment with the university research agenda</span></label>
+          <label><i></i><span>Proof of publication, when applicable</span></label>
+        </div>
+      </section>
+      <section class="print-section routing-sheet page-break-before">
+        <div class="print-section-heading"><span>03</span><div><h2>Physical approval and endorsement route</h2><p>For handwritten decisions, signatures, and dates.</p></div></div>
+        <div class="route-step"><b>1</b><div><h3>Department review</h3><p><i></i> Approved &nbsp;&nbsp; <i></i> Rejected and returned to applicant</p><footer><span>Reviewer name and signature</span><span>Date</span></footer></div></div>
+        <div class="route-arrow">↓</div>
+        <div class="route-step"><b>2</b><div><h3>Institute reviewer</h3><p><i></i> Approved &nbsp;&nbsp; <i></i> Rejected and returned to applicant</p><footer><span>Reviewer name and signature</span><span>Date</span></footer></div></div>
+        <div class="route-arrow">↓</div>
+        <div class="route-step"><b>3</b><div><h3>Institute dean endorsement</h3><p><i></i> Endorsed to the University Research Center</p><footer><span>Dean name and signature</span><span>Date</span></footer></div></div>
+        <div class="route-arrow">↓</div>
+        <div class="route-step final"><b>4</b><div><h3>University Research Center receipt</h3><p>Received by: ________________________________________</p><footer><span>URC receiving signature</span><span>Date and time received</span></footer></div></div>
+      </section>
+      <footer class="packet-footer"><span id="packet-footer-reference"></span><span>Generated from the FEU URC application portal</span></footer>
+    </div>
+  </main>
+</body>
+</html>
