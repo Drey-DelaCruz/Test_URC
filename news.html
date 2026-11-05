@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Latest research news, collaborations, training, and stories from the FEU University Research Center.">
+  <meta name="theme-color" content="#063c2b">
+  <title>News | FEU University Research Center</title>
+  <script src="site-config.js"></script>
+  <script src="public-mode.js"></script>
+  <script src="auth-guard.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="news.css">
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="auth-widget.css">
+  <script src="portal-data.js" defer></script>
+  <script src="portal.js" defer></script>
+  <script src="news.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p>Far Eastern University · University Research Center</p>
+      <div class="topbar-links">
+        <a href="mailto:urc@feu.edu.ph">urc@feu.edu.ph</a>
+        <span aria-hidden="true">•</span>
+        <a href="index.html#contact">Visit SB318</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="FEU University Research Center home">
+        <span class="brand-mark" aria-hidden="true"><span>URC</span></span>
+        <span class="brand-copy"><strong>University Research Center</strong><small>Research with purpose</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="sr-only">Open navigation</span>
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="opportunities.html">Opportunities</a>
+        <a href="repository.html">Repository</a>
+        <a href="people.html">People</a>
+        <a class="active" href="news.html" aria-current="page">News</a>
+        <a class="nav-cta" href="dashboard.html">My dashboard <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="news-hero" aria-labelledby="news-title">
+      <div class="news-orbit orbit-one" aria-hidden="true"></div>
+      <div class="news-orbit orbit-two" aria-hidden="true"></div>
+      <div class="container news-hero-grid">
+        <div class="news-hero-copy reveal">
+          <div class="eyebrow light"><span></span> The latest from FEU URC</div>
+          <h1 id="news-title">Research stories, <em>shared.</em></h1>
+          <p>Discover the people, partnerships, and ideas strengthening the FEU research community.</p>
+          <div class="news-hero-actions">
+            <a class="button button-gold" href="#latest">Read the latest <span aria-hidden="true">↓</span></a>
+            <a class="facebook-link" href="https://www.facebook.com/FEUResearch" target="_blank" rel="noopener"><span class="facebook-mark" aria-hidden="true">f</span> Follow URC on Facebook <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="news-pulse reveal delay-1" aria-label="News topics">
+          <div class="pulse-label"><span></span> Inside this edition</div>
+          <div class="pulse-item"><b>01</b><span><strong>Funding open</strong><small>Research Assistance Grant</small></span></div>
+          <div class="pulse-item"><b>02</b><span><strong>Skills in action</strong><small>R training for researchers</small></span></div>
+          <div class="pulse-item"><b>03</b><span><strong>Research for nature</strong><small>Mindoro biodiversity partnership</small></span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="news-section" id="latest" aria-labelledby="latest-title">
+      <div class="container">
+        <div class="news-section-head reveal">
+          <div>
+            <div class="eyebrow"><span></span> Publicly shared updates</div>
+            <h2 id="latest-title">Latest from the research community</h2>
+          </div>
+          <p>Summaries are based on FEU URC’s publicly shared posts. Open each story to view the original on Facebook.</p>
+        </div>
+
+        <div class="topic-filters reveal" role="group" aria-label="Filter news by topic">
+          <button class="topic-filter active" type="button" data-topic="all" aria-pressed="true">All stories</button>
+          <button class="topic-filter" type="button" data-topic="opportunity" aria-pressed="false">Opportunities</button>
+          <button class="topic-filter" type="button" data-topic="training" aria-pressed="false">Training</button>
+          <button class="topic-filter" type="button" data-topic="research" aria-pressed="false">Research</button>
+          <button class="topic-filter" type="button" data-topic="partnership" aria-pressed="false">Partnerships</button>
+          <button class="topic-filter" type="button" data-topic="recognition" aria-pressed="false">Recognition</button>
+        </div>
+
+        <div class="news-layout" aria-live="polite">
+          <article class="story-card story-featured reveal" data-topic="opportunity">
+            <div class="story-visual photo-visual">
+              <img src="assets/news-research-grant.jpg" alt="FEU University Research Center Research Assistance Grant announcement for second semester implementation">
+              <span class="photo-credit">From FEU URC on Facebook</span>
+            </div>
+            <div class="story-content">
+              <div class="story-meta"><span>Opportunity</span><span>October 11, 2026</span></div>
+              <h3>Research Assistance Grant applications are still open</h3>
+              <p>FEU URC is inviting faculty researchers with an existing manuscript, a new research idea, or a need for experienced mentorship to apply for funding and research guidance. The online submission deadline shown in the announcement is November 15, 2026.</p>
+              <a class="story-link" href="https://www.facebook.com/FEUResearch/posts/pfbid02j8SmojwHX55836LmnB7ETbcmQ1hRbsJADk7G3nvfAyBJbQJMTwg3u6VS9pp7Q1sHl" target="_blank" rel="noopener">View original post <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="story-card reveal delay-1" data-topic="training">
+            <div class="story-visual photo-visual">
+              <img src="assets/news-r-training.jpg" alt="Collage of participants and facilitators at the FEU URC R training for data-driven research">
+              <span class="photo-credit">From FEU URC on Facebook</span>
+            </div>
+            <div class="story-content">
+              <div class="story-meta"><span>Training</span><span>October 9, 2026</span></div>
+              <h3>URC equips researchers with R skills for data-driven research</h3>
+              <p>A one-day R training with the Philippine Political Science Association and PhilDIGITS gave researchers hands-on data-analysis experience. The session was spearheaded by Blein Feinstein of UCLA and Rogelio Alicor L. Panao, PhD, of the UP Department of Political Science.</p>
+              <a class="story-link" href="https://www.facebook.com/FEUResearch/posts/pfbid02F2Ni4imCfuip5y5gquTN9MtzmgHs7TeFCVe5TnKqdrHzBCqhuGW7oB5SpyorBNnUl" target="_blank" rel="noopener">View original post <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="story-card reveal delay-2" data-topic="partnership">
+            <div class="story-visual partnership-visual" aria-hidden="true">
+              <span class="visual-kicker">Collaboration</span>
+              <div class="link-rings"><i></i><i></i></div>
+              <strong>Research grows<br>through connection.</strong>
+            </div>
+            <div class="story-content">
+              <div class="story-meta"><span>Partnership</span><span>October 5, 2026</span></div>
+              <h3>FEU and MBCFI partner for Mindoro biodiversity</h3>
+              <p>A three-year agreement with the Mindoro Biodiversity Conservation Foundation will support collaborative research, capacity building, and knowledge sharing—including studies on tamaraws, fireflies, ants, and native gingers.</p>
+              <a class="story-link" href="https://www.facebook.com/FarEasternUniversity/posts/pfbid0VQ5ws7JsHBQhUnhdRS3W4mtetKXWakf2zunoyS2CPAiJDKCwJS7fUvTBo9xTFMt2l" target="_blank" rel="noopener">View original post <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="story-card reveal" data-topic="opportunity">
+            <div class="story-visual photo-visual">
+              <img src="assets/news-bricks-2027.jpg" alt="FEU BRICKS 2027 call for abstracts announcement with submission and colloquium dates">
+              <span class="photo-credit">From FEU URC on Facebook</span>
+            </div>
+            <div class="story-content">
+              <div class="story-meta"><span>Opportunity</span><span>September 26, 2026</span></div>
+              <h3>BRICKS 2027 opens its call for abstracts</h3>
+              <p>Researchers, educators, practitioners, and students are invited to share work on smart urbanism, environmental stewardship, and sustainable governance. The abstract deadline is November 10, 2026, ahead of the February 27, 2027 colloquium at FEU Manila.</p>
+              <a class="story-link" href="https://www.facebook.com/FEUResearch/posts/pfbid02hZUPvvF2Bi7n3iorJYkrKtimJLegJq9Hii13K2fnbeUdMfW9cuyhN81kuPMEj2NDl" target="_blank" rel="noopener">View original post <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="story-card reveal delay-1" data-topic="research">
+            <div class="story-visual photo-visual">
+              <img src="assets/news-hospitality-research.jpg" alt="FEU research feature showing how hotels turn employee knowledge into business strategy">
+              <span class="photo-credit">From FEU URC on Facebook</span>
+            </div>
+            <div class="story-content">
+              <div class="story-meta"><span>Research</span><span>September 25, 2026</span></div>
+              <h3>Employee knowledge gives hotels a competitive edge</h3>
+              <p>Research by Dr. Maria Carmen Lapuz highlights how employee skills, knowledge sharing, and absorptive capacity help hotels transform service quality into stronger business strategy, innovation, and resilience.</p>
+              <a class="story-link" href="https://www.facebook.com/FEUResearch/posts/pfbid0hVDRUEhyQnfveyaaPNyQA4u5yXugAdzhDN91qiag79av9QE1b5jxtyfTB8Wd3EUDl" target="_blank" rel="noopener">View original post <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="story-card story-wide reveal delay-2" data-topic="recognition">
+            <div class="story-visual photo-visual">
+              <img src="assets/news-nrcp-members.jpg" alt="Four FEU faculty members recognized as new associate members of the National Research Council of the Philippines">
+              <span class="photo-credit">From FEU URC on Facebook</span>
+            </div>
+            <div class="story-content">
+              <div class="story-meta"><span>Recognition</span><span>September 16, 2026</span></div>
+              <h3>Four FEU faculty members join the NRCP</h3>
+              <p>Joy Sheelah Baraero-Era, PhD; Roderick Evans Bartolome, DComm; Marichu Liwanag, PhD; and Kristine Cerenado were welcomed as associate members of the National Research Council of the Philippines.</p>
+              <a class="story-link" href="https://www.facebook.com/FEUResearch/posts/pfbid02mDZQmjaSvDaaxFFVWvUErzy5YmVQsFgPNL86HCPQn1XfoaiKkr8FwmKiHNKPFNXgl" target="_blank" rel="noopener">View original post <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="filter-empty" hidden>No stories match this topic yet.</p>
+      </div>
+    </section>
+
+    <section class="news-section" aria-labelledby="managed-news-title">
+      <div class="container">
+        <div class="news-section-head reveal"><div><div class="eyebrow"><span></span> Managed updates</div><h2 id="managed-news-title">Announcements from the center</h2></div><p>These updates are maintained through the administrator content manager.</p></div>
+        <div class="card-grid" id="managed-announcements"></div>
+      </div>
+    </section>
+
+    <section class="news-cta">
+      <div class="container news-cta-inner reveal">
+        <div>
+          <span class="cta-label">Stay connected</span>
+          <h2>More research stories are unfolding.</h2>
+          <p>Follow FEU University Research Center for announcements, opportunities, and community highlights.</p>
+        </div>
+        <a class="button button-gold" href="https://www.facebook.com/FEUResearch" target="_blank" rel="noopener">Visit Facebook <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="brand inverse" href="index.html"><span class="brand-mark"><span>URC</span></span><span class="brand-copy"><strong>University Research Center</strong><small>Far Eastern University</small></span></a><p>Supporting relevant, responsible, and collaborative research across the FEU community.</p></div>
+      <div><h3>Explore</h3><a href="index.html#support">Research support</a><a href="index.html#process">How it works</a><a href="index.html#resources">Resources</a><a href="news.html">News</a></div>
+      <div><h3>Get in touch</h3><a href="mailto:urc@feu.edu.ph">urc@feu.edu.ph</a><span>SB318, FEU Manila</span><a href="https://www.facebook.com/FEUResearch" target="_blank" rel="noopener">Facebook ↗</a></div>
+      <div class="footer-cta"><h3>Ready to begin?</h3><p>Find the support designed for your research journey.</p><a href="index.html#support">View opportunities <span>→</span></a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> FEU University Research Center</span><span>Designed for clarity, access, and impact.</span><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>

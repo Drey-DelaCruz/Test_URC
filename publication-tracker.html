@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Publication Award Applications | FEU URC</title>
+  <script src="auth-guard.js"></script>
+  <link rel="stylesheet" href="conference-subsidy.css"><link rel="stylesheet" href="auth-widget.css"><link rel="stylesheet" href="publication-tracker.css">
+  <script src="site-config.js" defer></script><script src="publication-form-data.js" defer></script><script src="assets/sample-research-16-pages.js" defer></script><script src="publication-tracker.js" defer></script>
+</head>
+<body>
+  <header class="form-topbar"><a class="form-brand" href="index.html"><span>URC</span><div><strong>University Research Center</strong><small>Publication Award</small></div></a><a class="back-link" href="dashboard.html">← My dashboard</a></header>
+  <main class="tracker-shell">
+    <header class="tracker-heading"><small>PINNED PILOT · PUBLICATION AWARD</small><h1>My applications</h1><p>Follow your application, read staff feedback, and correct a returned submission.</p><a class="tracker-button" id="tracker-new" href="publication-award.html" hidden>New application →</a></header>
+    <p id="tracker-disabled">The Publication Award workflow pilot is currently disabled.</p>
+    <section class="tracker-sample" id="tracker-research-sample" hidden><div><strong>Try a complete research attachment</strong><p>Create Alex Reyes with a fictional 16-page study. Use this sample to review and print the entire uploaded paper.</p><a href="assets/sample-research-study-16-pages.pdf" download>Download the 16-page sample PDF</a></div><button class="tracker-button" id="tracker-create-research-sample" type="button">Create 16-page sample applicant</button></section>
+    <div id="tracker-content" hidden><section class="tracker-sample"><div><strong>Try a sample applicant</strong><p>Create a fictional application returned by the Dean. Practice correcting the citation and resubmitting it.</p></div><button class="tracker-button" id="tracker-create-sample" type="button">Create sample application</button></section><div class="tracker-filters"><label>Show<select id="tracker-filter"><option value="all">All my applications</option><option value="returned">Needs correction</option><option value="active">In progress</option><option value="complete">Final decisions</option></select></label><span id="tracker-count" role="status"></span></div><div id="tracker-list"></div></div>
+    <p id="tracker-message" role="status"></p>
+  </main>
+</body></html>

@@ -1,0 +1,186 @@
+/* Pinned question-layout preview. All rules are scoped so disabling the flag restores the original. */
+.minimal-form-layout .form-workspace {
+  padding-inline: clamp(24px, 4vw, 58px);
+}
+.minimal-form-layout #conference-form,
+.minimal-form-layout #publication-form {
+  display: grid;
+  gap: 24px;
+}
+.minimal-form-layout .form-section {
+  min-width: 0;
+  padding: 26px 30px 8px;
+  border-radius: 14px;
+  box-shadow: none;
+}
+.minimal-form-layout .section-heading {
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.minimal-form-layout .section-heading > span {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+  border-radius: 8px;
+}
+.minimal-form-layout .section-heading h3 {
+  line-height: 1.4;
+  font-size: 1rem;
+}
+.minimal-form-layout .section-heading p {
+  margin-top: 5px;
+  line-height: 1.6;
+  font-size: .74rem;
+}
+.minimal-form-layout .question-grid,
+.minimal-form-layout .question-grid.two-column {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 0;
+}
+.minimal-form-layout .question-card {
+  grid-column: 1 / -1;
+  padding: 24px 0;
+  border: 0;
+  border-bottom: 1px solid #e8edea;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  scroll-margin-block: 110px;
+}
+.minimal-form-layout .question-card:first-child { padding-top: 0; }
+.minimal-form-layout .question-card:last-child { border-bottom: 0; }
+.minimal-form-layout .question-card:focus-within {
+  border-color: #e8edea;
+  box-shadow: none;
+  transform: none;
+}
+.minimal-form-layout .question-title {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 5px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.minimal-form-layout .question-number { font-size: .69rem; line-height: 1.6; }
+.minimal-form-layout .question-title label,
+.minimal-form-layout .question-title legend {
+  font-size: .87rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.minimal-form-layout .question-help {
+  margin: -5px 0 13px 31px;
+  color: var(--muted);
+  font-size: .74rem;
+  line-height: 1.65;
+}
+.minimal-form-layout .question-card > input,
+.minimal-form-layout .question-card > select,
+.minimal-form-layout .question-card > textarea {
+  display: block;
+  width: calc(100% - 31px);
+  margin-left: 31px;
+  min-height: 45px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: .85rem;
+  line-height: 1.6;
+}
+.minimal-form-layout .question-card > textarea { min-height: 110px; }
+.minimal-form-layout .question-card input:focus-visible,
+.minimal-form-layout .question-card select:focus-visible,
+.minimal-form-layout .question-card textarea:focus-visible {
+  outline: 2px solid #72aa90;
+  outline-offset: 2px;
+}
+.minimal-form-layout .choice-list {
+  display: grid;
+  gap: 8px;
+  margin-left: 31px;
+}
+.minimal-form-layout .choice-list label {
+  gap: 10px;
+  align-items: flex-start;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  font-size: .8rem;
+  line-height: 1.65;
+}
+.minimal-form-layout .choice-list label:hover { background: #f2f8f5; }
+.minimal-form-layout .choice-list label:has(input:checked) {
+  color: var(--green);
+  border-color: #cfe1d7;
+  background: #eef6f2;
+}
+.minimal-form-layout .choice-list input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin: 3px 0 0;
+}
+.minimal-form-layout .compact-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.minimal-form-layout .compact-choices label { min-width: 78px; }
+.minimal-form-layout .short-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.minimal-form-layout .question-card > .file-drop {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 14px;
+  align-content: center;
+  justify-items: start;
+  min-height: 100px;
+  margin-left: 31px;
+  padding: 20px;
+  text-align: left;
+  border-radius: 9px;
+}
+.minimal-form-layout .file-drop > b { grid-row: 1 / 3; align-self: center; }
+.minimal-form-layout .file-drop > strong { margin-top: 0; font-size: .8rem; overflow-wrap: anywhere; }
+.minimal-form-layout .file-drop > small { grid-column: 2; font-size: .69rem; line-height: 1.5; }
+.minimal-form-layout .other-field,
+.minimal-form-layout .retained-files { margin-left: 31px; }
+.minimal-form-layout .field-error { margin: 10px 0 0 31px; font-size: .72rem; }
+.minimal-form-layout .question-card.invalid { background: #fff9f8; border-bottom-color: #d98d85; }
+.minimal-form-layout .coauthor-divider {
+  margin: 20px 0;
+  padding: 8px 0;
+  font-size: .72rem;
+}
+.minimal-form-layout .notice-section summary { font-size: .76rem; line-height: 1.5; }
+.minimal-form-layout .notice-section details p,
+.minimal-form-layout .notice-section details ol { font-size: .74rem; line-height: 1.8; }
+.minimal-form-layout .notice-section .question-grid { margin-top: 24px; }
+@media (max-width: 680px) {
+  .minimal-form-layout .form-workspace { padding-inline: 14px; }
+  .minimal-form-layout .form-section { padding: 22px 18px 5px; }
+  .minimal-form-layout .question-card { padding-block: 22px; }
+  .minimal-form-layout .question-title { grid-template-columns: 23px minmax(0, 1fr); }
+  .minimal-form-layout .question-title label { font-size: .88rem; }
+  .minimal-form-layout .question-card > input,
+  .minimal-form-layout .question-card > select,
+  .minimal-form-layout .question-card > textarea {
+    width: 100%;
+    margin-left: 0;
+    font-size: 1rem;
+  }
+  .minimal-form-layout .question-help,
+  .minimal-form-layout .choice-list,
+  .minimal-form-layout .question-card > .file-drop,
+  .minimal-form-layout .other-field,
+  .minimal-form-layout .retained-files,
+  .minimal-form-layout .field-error { margin-left: 0; }
+  .minimal-form-layout .choice-list label { padding-inline: 7px; }
+  .minimal-form-layout .compact-choices { gap: 6px 9px; }
+  .minimal-form-layout .short-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .minimal-form-layout .question-card > .file-drop { padding: 16px; column-gap: 10px; }
+}
