@@ -3,6 +3,10 @@ window.URC_FEATURES = Object.freeze({
   // Set this to false to restore the complete public website and all of its pages/sections.
   applicantMinimalPortal: true,
 
+  // Pinned admin redesign: analytics-only overview plus the submission file directory.
+  // Set this to false to restore the previous overview and hide the Directory tab.
+  adminAnalyticsDirectory: true,
+
   // Pilot feature: set this to false to remove physical routing from the form and admin dashboard.
   physicalRouting: true,
 

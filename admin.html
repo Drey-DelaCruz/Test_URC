@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin-directory.css">
   <link rel="stylesheet" href="auth-widget.css">
   <link rel="stylesheet" href="physical-routing.css">
   <link rel="stylesheet" href="publication-admin.css">
@@ -19,6 +20,7 @@
   <script src="conference-form-data.js" defer></script>
   <script src="publication-form-data.js" defer></script>
   <script src="admin.js" defer></script>
+  <script src="admin-directory.js" defer></script>
   <script src="physical-routing.js" defer></script>
   <script src="publication-admin.js" defer></script>
   <script src="assets/vendor/pdf-lib.min.js" defer></script>
@@ -29,7 +31,8 @@
   <header class="admin-topbar">
     <a class="admin-brand" href="admin.html"><span>URC</span><div><strong>URC Studio</strong><small>Visual website editor</small></div></a>
     <nav class="admin-tabs" aria-label="Admin sections">
-      <button class="active" type="button" data-admin-view="overview">Overview</button>
+      <button class="active" type="button" data-admin-view="overview">Dashboard</button>
+      <button type="button" data-admin-view="directory" data-directory-tab>Directory <span id="directory-file-count">0</span></button>
       <button type="button" data-admin-view="approvals">Approvals <span id="approval-count">0</span></button>
       <button type="button" data-admin-view="forms">Form responses <span id="form-response-count">0</span></button>
       <button type="button" data-admin-view="editor">Site editor</button>
@@ -63,6 +66,71 @@
         <div class="choice-overview-grid" id="overview-choice-charts"></div>
       </div>
     </section>
+  </section>
+
+  <section class="admin-view directory-view" data-admin-panel="directory" hidden>
+    <div class="directory-shell">
+      <header class="directory-heading">
+        <div><span>SUBMISSION DIRECTORY</span><h1>Application records</h1><p>Open an application form folder, choose an institute, then review each complete submission.</p></div>
+        <div class="directory-summary"><strong id="directory-total-applications">0</strong><span>complete submissions with <b id="directory-total-files">0</b> uploaded files</span></div>
+      </header>
+
+      <section class="directory-command-center">
+        <article class="directory-attention-card">
+          <div><span>NEEDS ATTENTION</span><strong id="directory-attention-count">0</strong><p>Pending, returned, overdue, or incomplete submissions</p></div>
+          <div class="directory-attention-breakdown" id="directory-attention-breakdown"></div>
+          <button id="directory-open-attention" type="button">Review attention list →</button>
+        </article>
+        <article class="directory-activity-card">
+          <header><div><span>RECENT ACTIVITY</span><strong>Latest record updates</strong></div><button id="directory-show-archive" type="button">Open archive</button></header>
+          <div id="directory-recent-activity"></div>
+        </article>
+      </section>
+
+      <div class="directory-section-label"><div><span>01</span><strong>Application form folders</strong></div><button id="directory-show-all" type="button">Back to form folders</button></div>
+      <div class="directory-folders" id="directory-folders" aria-label="Application form folders"></div>
+      <div class="directory-institute-section" id="directory-institute-section" hidden>
+        <div class="directory-section-label"><div><span>02</span><strong>Institute folders</strong></div></div>
+        <div class="directory-institutes" id="directory-institutes" aria-label="Institute folders"></div>
+      </div>
+
+      <section class="directory-browser">
+        <header class="directory-toolbar">
+          <div class="directory-path"><button id="directory-path-root" type="button">URC Directory</button><span id="directory-current-form"></span><span id="directory-current-institute"></span></div>
+          <div class="directory-controls">
+            <label class="directory-search"><span aria-hidden="true">⌕</span><input id="directory-search" type="search" placeholder="Search files, applicants, or reference numbers" aria-label="Search submission files"></label>
+            <label class="directory-sort">Sort by<select id="directory-sort" aria-label="Sort submission records"><option value="newest">Newest submitted</option><option value="oldest">Oldest submitted</option><option value="applicant-az">Applicant A–Z</option><option value="year-newest">Application year</option><option value="program-az">Application type A–Z</option></select></label>
+          </div>
+        </header>
+
+        <div class="directory-filter-bar">
+          <div class="directory-status-chips" id="directory-status-chips" aria-label="Submission status filters"></div>
+          <div class="directory-advanced-filters">
+            <label>Application year<select id="directory-year-filter"><option value="all">All years</option></select></label>
+            <label>Date submitted<select id="directory-date-filter"><option value="all">Any date</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="year">This year</option></select></label>
+            <label>Documents<select id="directory-completeness-filter"><option value="all">All records</option><option value="complete">Complete</option><option value="incomplete">Incomplete</option></select></label>
+            <button id="directory-clear-filters" type="button">Clear filters</button>
+          </div>
+        </div>
+
+        <div class="directory-content-layout">
+          <div class="directory-results">
+            <div class="directory-table-wrap">
+              <table class="directory-table">
+                <thead><tr><th>Applicant submission</th><th>Status</th><th>Year</th><th>Submitted</th><th>Documents</th><th>Record</th></tr></thead>
+                <tbody id="directory-file-list"></tbody>
+              </table>
+            </div>
+            <div class="directory-empty" id="directory-empty"><span>□</span><h2>Choose an application folder</h2><p>Select a form and institute to view its complete submissions.</p></div>
+          </div>
+          <aside class="directory-preview-panel" id="directory-preview-panel" hidden>
+            <header><div><span>QUICK PREVIEW</span><h2 id="directory-preview-name">Applicant</h2><p id="directory-preview-ref"></p></div><button id="directory-close-preview" type="button" aria-label="Close preview">×</button></header>
+            <div class="directory-preview-content" id="directory-preview-content"></div>
+            <footer><button id="directory-preview-full" type="button">Open full submission →</button></footer>
+          </aside>
+        </div>
+      </section>
+    </div>
   </section>
 
   <section class="admin-view forms-view" data-admin-panel="forms" hidden>
@@ -198,6 +266,18 @@
       <aside><h3>Uploaded files</h3><p class="response-file-hint">Download a document to inspect the applicant's original upload.</p><div class="response-file-list" id="response-file-list"></div></aside>
     </div>
     <footer><button type="button" data-close-response>Close response</button></footer>
+  </dialog>
+  <dialog class="directory-record-dialog" id="submission-directory-dialog">
+    <header class="directory-record-head">
+      <div><span>COMPLETE SUBMISSION RECORD</span><h2 id="directory-record-title">Applicant submission</h2><p id="directory-record-meta"></p></div>
+      <button type="button" data-close-directory-record aria-label="Close submission record">×</button>
+    </header>
+    <div class="directory-record-summary" id="directory-record-summary"></div>
+    <div class="directory-record-body">
+      <section><h3>Questionnaire answers</h3><div class="directory-answer-list" id="directory-answer-list"></div><h3 class="directory-history-heading">Record activity</h3><div class="directory-history-list" id="directory-history-list"></div></section>
+      <aside><h3>Uploaded documents</h3><p>Download any original attachment submitted with this application.</p><div class="directory-document-list" id="directory-document-list"></div></aside>
+    </div>
+    <footer><button class="directory-archive-action" id="directory-archive-record" type="button">Archive completed record</button><button type="button" data-close-directory-record>Close record</button></footer>
   </dialog>
 </body>
 </html>
